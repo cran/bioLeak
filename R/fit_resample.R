@@ -1875,7 +1875,9 @@ fit_resample <- function(x, outcome, splits,
 #' @description Prints a brief one-screen summary of a LeakFit, including
 #'   task and outcome, fold count and status (successful, skipped, failed),
 #'   and the headline cross-validated metric. Use \code{summary()} for the
-#'   full per-fold diagnostic report.
+#'   metric summary and a per-fold audit overview, and
+#'   \code{summary(object, folds = TRUE)} for the first rows of the per-fold
+#'   audit table.
 #' @param object A \code{LeakFit} object.
 #' @return No return value, called for side effects (prints a brief summary
 #'   to the console). Returns \code{object} invisibly.
@@ -1934,7 +1936,7 @@ setMethod("show", "LeakFit", function(object) {
   cat(sprintf("  Folds:          %d  (mode = %s)\n",
               n_folds, object@splits@mode))
   cat(fold_status_str)
-  cat("Use summary(<obj>) for the full diagnostic report.\n")
+  cat("Use summary(<obj>) for the diagnostic report.\n")
   invisible(object)
 })
 

@@ -565,7 +565,11 @@ if (exists("as_rsample", where = asNamespace("bioLeak"), mode = "function")) {
 }
 
 ## ----workflow-example---------------------------------------------------------
-if (requireNamespace("workflows", quietly = TRUE)) {
+# Uses `splits`, `spec` and `df` from the tidymodels chunk above, which runs
+# only when recipes and yardstick are installed.
+if (requireNamespace("workflows", quietly = TRUE) &&
+    requireNamespace("recipes", quietly = TRUE) &&
+    requireNamespace("yardstick", quietly = TRUE)) {
   wf <- workflows::workflow() |>
     workflows::add_model(spec) |>
     workflows::add_formula(outcome ~ x1 + x2 + x3)
@@ -582,7 +586,7 @@ if (requireNamespace("workflows", quietly = TRUE)) {
   cat("Workflow fit summary:\n")
   summary(fit_wf)
 } else {
-  cat("workflows not installed; skipping workflow example.\n")
+  cat("workflows, recipes or yardstick not installed; skipping workflow example.\n")
 }
 
 ## ----tune-example-------------------------------------------------------------
@@ -658,7 +662,8 @@ if (exists("tuned")) {
 ## ----fit-xgboost--------------------------------------------------------------
 if (requireNamespace("parsnip", quietly = TRUE) &&
     requireNamespace("xgboost", quietly = TRUE) &&
-    requireNamespace("recipes", quietly = TRUE)) {
+    requireNamespace("recipes", quietly = TRUE) &&
+    requireNamespace("yardstick", quietly = TRUE)) {
   
   # 1. Define the model spec
   xgb_spec <- parsnip::boost_tree(
@@ -691,7 +696,7 @@ if (requireNamespace("parsnip", quietly = TRUE) &&
   cat("XGBoost parsnip fit summary:\n")
   print(summary(fit_xgb))
 } else {
-  cat("parsnip/xgboost/recipes not installed.\n")
+  cat("parsnip/xgboost/recipes/yardstick not installed.\n")
 }
 
 ## ----custom-learners----------------------------------------------------------
@@ -828,8 +833,10 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 }
 
 ## ----audit-by-learner---------------------------------------------------------
-if (requireNamespace("ranger", quietly = TRUE) && 
-    requireNamespace("parsnip", quietly = TRUE)) {
+if (requireNamespace("ranger", quietly = TRUE) &&
+    requireNamespace("parsnip", quietly = TRUE) &&
+    requireNamespace("recipes", quietly = TRUE) &&
+    requireNamespace("yardstick", quietly = TRUE)) {
     
     # 1. Define specs
     # Standard GLM (no tuning)
@@ -858,7 +865,7 @@ if (requireNamespace("ranger", quietly = TRUE) &&
     print(audits)
     
 } else {
-    cat("ranger/parsnip not installed.\n")
+    cat("ranger/parsnip/recipes/yardstick not installed.\n")
 }
 
 ## ----audit-report, eval = FALSE-----------------------------------------------
